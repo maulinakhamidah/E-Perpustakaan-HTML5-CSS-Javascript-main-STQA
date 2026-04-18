@@ -1,0 +1,38 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // FUNGSI UNTUK MENAMBAH DATA KE STORAGE
+        function prosesPinjam(judul, penulis) {
+            // Ambil data lama atau buat array baru jika masih kosong
+            let daftarPinjam = JSON.parse(localStorage.getItem('dataPeminjaman')) || [];
+
+            // Buat objek data buku baru
+            const dataBaru = {
+                id: Date.now(),
+                judul: judul,
+                penulis: penulis,
+                tglPinjam: new Date().toLocaleDateString('id-ID'),
+                tglKembali: "29/04/2026", 
+                status: "Dipinjam"
+            };
+
+            // Simpan ke daftar
+            daftarPinjam.push(dataBaru);
+            localStorage.setItem('dataPeminjaman', JSON.stringify(daftarPinjam));
+
+            alert('Buku "' + judul + '" berhasil ditambahkan!');
+            window.location.href = 'pinjamUser.html'; 
+        }
+
+        // OTOMATIS PASANG FUNGSI KE SEMUA TOMBOL PINJAM
+        document.querySelectorAll('.book-card').forEach(card => {
+            const tombol = card.querySelector('button');
+            const judul = card.querySelector('h6').innerText;
+            const penulis = card.querySelector('p').innerText;
+
+            if (tombol && !tombol.disabled) {
+                tombol.onclick = () => prosesPinjam(judul, penulis);
+            }
+        });
+    </script>
+</body>
